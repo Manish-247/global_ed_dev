@@ -9,6 +9,7 @@ require.cache[require.resolve('../db')]={exports:{execute:async(sql,params)=>{
  queryCalls++;
  assert.deepEqual(params,[]);
  assert.match(sql,/p.id AS program_id/);
+ assert.match(sql,/pe.id AS program_event_id/);
  assert.match(sql,/LEFT JOIN staff s ON s.id = pe.staff_id/);
  assert.match(sql,/LEFT JOIN meeting_points/);
  assert.match(sql,/p.is_deleted = 0/);
